@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Weather</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Search Section -->
+        <header class="search-section glass-panel">
+            <div class="search-bar">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" id="city-input" placeholder="City name (e.g. Charleston, SC, US)" autocomplete="off">
+                <button id="search-btn">Search</button>
+                <button id="unit-toggle-btn" class="unit-toggle-btn" title="Toggle °C / °F">°C</button>
+            </div>
+            <div class="search-hint">For better accuracy, specify state and country codes (e.g. Charleston, WV, US or London, UK)</div>
+            <div id="error-message" class="error-message hidden">City not found. Please try again.</div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="dashboard-grid">
+            <!-- Current Weather Widget -->
+            <section class="current-weather glass-panel">
+                <div class="weather-header">
+                    <div class="location-info">
+                        <i class="ph-fill ph-map-pin"></i>
+                        <h1 id="city-name">--</h1>
+                        <button id="set-home-btn" class="set-home-btn" title="Set as Home City">
+                            <i class="ph ph-star"></i>
+                        </button>
+                        <button id="go-home-btn" class="go-home-btn hidden" title="Return to Home City">
+                            <i class="ph ph-house"></i>
+                        </button>
+                    </div>
+                    <p id="current-date">--</p>
+                </div>
+                
+                <div class="weather-main">
+                    <div class="temp-container">
+                        <span id="current-temp">--</span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <div class="weather-desc">
+                        <img id="weather-icon" src="" alt="Weather Icon" class="hidden">
+                        <p id="weather-condition">--</p>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="ph ph-drop"></i>
+                        <div class="detail-info">
+                            <span class="label">Humidity</span>
+                            <span id="humidity" class="value">--%</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="ph ph-wind"></i>
+                        <div class="detail-info">
+                            <span class="label">Wind Speed</span>
+                            <span id="wind-speed" class="value">-- km/h</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="ph ph-thermometer"></i>
+                        <div class="detail-info">
+                            <span class="label">Feels Like</span>
+                            <span id="feels-like" class="value">--°C</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Forecast Chart Widget -->
+            <section class="forecast-section glass-panel">
+                <div class="section-header">
+                    <div class="chart-tabs">
+                        <button class="chart-tab active" data-view="24h">24h Forecast</button>
+                        <button class="chart-tab" data-view="5d-temp">5-Day Trend</button>
+                        <button class="chart-tab" data-view="5d-rain">5-Day Rain</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="forecast-chart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
